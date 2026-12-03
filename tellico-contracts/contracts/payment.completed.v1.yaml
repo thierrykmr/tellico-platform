@@ -1,0 +1,53 @@
+apiVersion: v3.0.0
+kind: DataContract
+id: tellico.payment.completed.v1
+version: 1.0.0
+status: active
+domain: billing
+owner: tellico-core
+topic: tellico.payments.v1
+compatibility: BACKWARD
+schemaRef: ../schemas/payment.completed.v1.schema.json
+sla:
+  freshnessSeconds: 30
+  availabilityPercent: 99.95
+retention:
+  kafkaDays: 30
+  bronzeDays: 2555
+  silverDays: 2555
+qualityRules:
+  - name: non_negative_amount
+    expression: "amountCents >= 0"
+  - name: idempotency_key_required
+    expression: "idempotencyKey IS NOT NULL"
+fields:
+  paymentId:
+    classification: internal
+    pii: false
+  idempotencyKey:
+    classification: internal
+    pii: false
+  cartId:
+    classification: internal
+    pii: false
+  invoiceId:
+    classification: internal
+    pii: false
+  userId:
+    classification: pseudonymous
+    pii: false
+  amountCents:
+    classification: confidential
+    pii: false
+  currency:
+    classification: public
+    pii: false
+  paymentMethod:
+    classification: internal
+    pii: false
+  status:
+    classification: internal
+    pii: false
+  paidAt:
+    classification: internal
+    pii: false

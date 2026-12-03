@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://tellicoo.local/schemas/inventory.stock.updated.v1.schema.json",
+  "title": "InventoryStockUpdatedV1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "productId",
+    "availableQuantity",
+    "inStock",
+    "reason",
+    "updatedAt"
+  ],
+  "properties": {
+    "productId": { "type": "string", "minLength": 1 },
+    "availableQuantity": { "type": "integer", "minimum": 0 },
+    "inStock": { "type": "boolean" },
+    "reason": {
+      "type": "string",
+      "enum": ["ORDER_PLACED", "ORDER_CANCELLED", "MANUAL_ADJUSTMENT", "RESTOCK"]
+    },
+    "updatedAt": { "type": "string", "format": "date-time" }
+  }
+}

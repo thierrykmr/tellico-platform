@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://tellicoo.local/schemas/payment.completed.v1.schema.json",
+  "title": "PaymentCompletedV1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "paymentId",
+    "idempotencyKey",
+    "cartId",
+    "invoiceId",
+    "userId",
+    "amountCents",
+    "currency",
+    "paymentMethod",
+    "status",
+    "paidAt"
+  ],
+  "properties": {
+    "paymentId": { "type": "string", "minLength": 1 },
+    "idempotencyKey": { "type": "string", "minLength": 1 },
+    "cartId": { "type": "integer", "minimum": 1 },
+    "invoiceId": { "type": "integer", "minimum": 1 },
+    "userId": { "type": "integer", "minimum": 1 },
+    "amountCents": { "type": "integer", "minimum": 0 },
+    "currency": { "type": "string", "minLength": 3, "maxLength": 3 },
+    "paymentMethod": { "type": "string", "minLength": 1 },
+    "status": { "type": "string", "enum": ["CAPTURED", "FAILED", "REFUNDED"] },
+    "paidAt": { "type": "string", "format": "date-time" }
+  }
+}

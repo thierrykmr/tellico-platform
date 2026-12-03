@@ -1,0 +1,41 @@
+apiVersion: v3.0.0
+kind: DataContract
+id: tellico.order.placed.v1
+version: 1.0.0
+status: active
+domain: commerce
+owner: tellico-core
+topic: tellico.orders.v1
+compatibility: BACKWARD
+schemaRef: ../schemas/order.placed.v1.schema.json
+sla:
+  freshnessSeconds: 60
+  availabilityPercent: 99.9
+retention:
+  kafkaDays: 14
+  bronzeDays: 365
+  silverDays: 1095
+qualityRules:
+  - name: non_negative_total
+    expression: "totalAmountCents >= 0"
+  - name: non_empty_items
+    expression: "size(items) >= 1"
+fields:
+  cartId:
+    classification: internal
+    pii: false
+  userId:
+    classification: pseudonymous
+    pii: false
+  totalAmountCents:
+    classification: confidential
+    pii: false
+  currency:
+    classification: public
+    pii: false
+  items:
+    classification: internal
+    pii: false
+  orderedAt:
+    classification: internal
+    pii: false

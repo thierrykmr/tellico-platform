@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://tellicoo.local/schemas/catalog.product.upserted.v1.schema.json",
+  "title": "CatalogProductUpsertedV1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "productId",
+    "sellerId",
+    "title",
+    "category",
+    "priceCents",
+    "currency",
+    "isActive",
+    "updatedAt"
+  ],
+  "properties": {
+    "productId": { "type": "string", "minLength": 1 },
+    "sellerId": { "type": "integer", "minimum": 1 },
+    "title": { "type": "string", "minLength": 1, "maxLength": 255 },
+    "category": { "type": "string", "minLength": 1, "maxLength": 100 },
+    "priceCents": { "type": "integer", "minimum": 0 },
+    "currency": { "type": "string", "minLength": 3, "maxLength": 3 },
+    "isActive": { "type": "boolean" },
+    "attributes": { "type": "object" },
+    "updatedAt": { "type": "string", "format": "date-time" }
+  }
+}

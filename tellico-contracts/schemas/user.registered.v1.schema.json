@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://tellicoo.local/schemas/user.registered.v1.schema.json",
+  "title": "UserRegisteredV1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["userId", "email", "role", "registeredAt"],
+  "properties": {
+    "userId": { "type": "integer", "minimum": 1 },
+    "email": { "type": "string", "format": "email" },
+    "firstName": { "type": "string" },
+    "lastName": { "type": "string" },
+    "phone": { "type": "string" },
+    "location": { "type": "string" },
+    "role": { "type": "string", "enum": ["admin", "seller", "user"] },
+    "registeredAt": { "type": "string", "format": "date-time" }
+  }
+}

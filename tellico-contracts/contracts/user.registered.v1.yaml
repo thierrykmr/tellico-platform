@@ -1,0 +1,45 @@
+apiVersion: v3.0.0
+kind: DataContract
+id: tellico.user.registered.v1
+version: 1.0.0
+status: active
+domain: identity
+owner: tellico-core
+topic: tellico.users.v1
+compatibility: BACKWARD
+schemaRef: ../schemas/user.registered.v1.schema.json
+sla:
+  freshnessSeconds: 60
+  availabilityPercent: 99.9
+retention:
+  kafkaDays: 7
+  bronzeDays: 90
+  silverDays: 1095
+privacy:
+  gdprApplicable: true
+  silverTransformation: pseudonymize_pii_sha256_salted
+fields:
+  userId:
+    classification: pseudonymous
+    pii: false
+  email:
+    classification: restricted
+    pii: true
+  firstName:
+    classification: restricted
+    pii: true
+  lastName:
+    classification: restricted
+    pii: true
+  phone:
+    classification: restricted
+    pii: true
+  location:
+    classification: confidential
+    pii: true
+  role:
+    classification: internal
+    pii: false
+  registeredAt:
+    classification: internal
+    pii: false

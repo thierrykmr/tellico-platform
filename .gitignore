@@ -1,0 +1,25 @@
+# Secrets & local environment files (NEVER commit .env)
+**/.env
+**/.env.*
+!**/.env.example
+
+# Node.js / TypeScript
+**/node_modules/
+**/dist/
+**/coverage/
+*.log
+
+# Python / Spark / Pytest
+**/__pycache__/
+**/*.py[cod]
+**/.venv/
+**/venv/
+**/.pytest_cache/
+**/.ruff_cache/
+**/spark-warehouse/
+**/metastore_db/
+**/derby.log
+
+# OS / Editor
+.DS_Store
+Thumbs.db

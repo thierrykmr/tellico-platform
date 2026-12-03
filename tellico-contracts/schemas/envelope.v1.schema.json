@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://tellicoo.local/schemas/envelope.v1.schema.json",
+  "title": "TellicoEventEnvelopeV1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "eventId",
+    "eventType",
+    "schemaVersion",
+    "occurredAt",
+    "producer",
+    "payload"
+  ],
+  "properties": {
+    "eventId": {
+      "type": "string",
+      "format": "uuid",
+      "description": "Unique identifier used for consumer idempotency."
+    },
+    "eventType": {
+      "type": "string",
+      "pattern": "^[a-z]+\\.[a-z_]+\\.[a-z_]+$"
+    },
+    "schemaVersion": {
+      "type": "string",
+      "pattern": "^v[0-9]+$"
+    },
+    "occurredAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "producer": {
+      "type": "string",
+      "enum": ["tellico-core", "tellico-catalog", "tellico-data"]
+    },
+    "traceId": {
+      "type": "string",
+      "description": "OpenTelemetry trace identifier for distributed tracing correlation."
+    },
+    "payload": {
+      "type": "object"
+    }
+  }
+}

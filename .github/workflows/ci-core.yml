@@ -1,0 +1,31 @@
+name: CI - tellico-back (Core REST)
+
+on:
+  push:
+    branches: [main, "feat/**"]
+    paths:
+      - "tellico-back/**"
+      - ".github/workflows/ci-core.yml"
+  pull_request:
+    branches: [main]
+    paths:
+      - "tellico-back/**"
+      - ".github/workflows/ci-core.yml"
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: tellico-back
+
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: tellico-back/package-lock.json
+      - run: npm ci
+      - run: npm run build
+      - run: npm test -- --runInBand
