@@ -1,0 +1,62 @@
+services:
+  mongo:
+    image: mongo:7
+    container_name: tellico_mongo
+    restart: unless-stopped
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db
+
+  minio:
+    image: pgsty/silo:latest
+    container_name: tellico_minio
+    restart: unless-stopped
+    command: server /data --console-address ":9001"
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER:-tellico_minio}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:-tellico_minio_secret}
+    ports:
+      - "${MINIO_API_PORT:-9010}:9000"
+      - "${MINIO_CONSOLE_PORT:-9011}:9001"
+    volumes:
+      - minio_data:/data
+
+  minio-init:
+    image: amazon/aws-cli:latest
+    container_name: tellico_minio_init
+    depends_on:
+      - minio
+    environment:
+      AWS_ACCESS_KEY_ID: ${MINIO_ROOT_USER:-tellico_minio}
+      AWS_SECRET_ACCESS_KEY: ${MINIO_ROOT_PASSWORD:-tellico_minio_secret}
+      AWS_DEFAULT_REGION: us-east-1
+    entrypoint: >
+      /bin/sh -c "
+      sleep 4;
+      aws --endpoint-url http://minio:9000 s3 mb s3://product-assets || true;
+      aws --endpoint-url http://minio:9000 s3 mb s3://tellico-lakehouse || true;
+      exit 0;
+      "
+
+  catalog:
+    build:
+      context: .
+      target: development
+    container_name: tellico_catalog
+    restart: unless-stopped
+    ports:
+      - "${PORT:-3010}:3010"
+    environment:
+      PORT: 3010
+      MONGO_URI: mongodb://mongo:27017/tellico_catalog
+      KAFKA_ENABLED: ${KAFKA_ENABLED:-false}
+      KAFKA_BROKERS: ${KAFKA_BROKERS:-host.docker.internal:29092}
+      KAFKA_CLIENT_ID: tellico-catalog
+    depends_on:
+      - mongo
+      - minio
+
+volumes:
+  mongo_data: {}
+  minio_data: {}
