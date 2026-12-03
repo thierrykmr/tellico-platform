@@ -1,0 +1,21 @@
+services:
+  spark-job:
+    build: .
+    container_name: tellico_spark
+    environment:
+      KAFKA_BROKERS: ${KAFKA_BROKERS:-kafka:9092}
+      MINIO_ENDPOINT: ${MINIO_ENDPOINT:-http://host.docker.internal:9010}
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER:-tellico_minio}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:-tellico_minio_secret}
+      MINIO_BUCKET_LAKEHOUSE: ${MINIO_BUCKET_LAKEHOUSE:-tellico-lakehouse}
+      PII_HASH_SALT: ${PII_HASH_SALT:-dev-local-salt-change-in-prod}
+      CONTRACTS_DIR: /contracts
+    volumes:
+      - ../tellico-contracts:/contracts:ro
+      - ./src:/app/src:ro
+    networks:
+      - tellico-back_default
+
+networks:
+  tellico-back_default:
+    external: true

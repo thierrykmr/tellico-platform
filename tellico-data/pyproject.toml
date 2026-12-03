@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tellico-data"
+version = "0.1.0"
+description = "Tellicoo Lakehouse Data Platform (Apache Spark + Delta Lake + MinIO Medallion Architecture)"
+requires-python = ">=3.10"
+dependencies = [
+  "pyspark>=3.5.0,<4.0.0",
+  "delta-spark>=3.2.0,<4.0.0",
+  "pyyaml>=6.0.1",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.0.0",
+  "ruff>=0.8.0",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
